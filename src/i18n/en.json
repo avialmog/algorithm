@@ -80,6 +80,10 @@
       "title": "Dynamic programming and greedy choice",
       "summary": "A greedy rule that reports a solvable problem has no solution, a table 99% of which is unreachable, and a rule that fails only on a tie"
     },
+    "hard": {
+      "title": "When there is no fast algorithm",
+      "summary": "A graph colouring solved by a SAT solver, a proved algorithm that loses to an unproved one, and a formula that gets harder as it gets easier to satisfy"
+    },
     "strings": {
       "title": "Searching text",
       "summary": "An algorithm that does not read most of the text, one that reports 1,704 occurrences where there are 182, and a count that flatters whoever pays in the other currency"
