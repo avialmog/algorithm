@@ -63,6 +63,10 @@
     "whatis": {
       "title": "What an algorithm is",
       "summary": "The oldest one still in use, a procedure nobody can prove terminates, and one function with four algorithms"
+    },
+    "cost": {
+      "title": "What it costs, and what the notation leaves out",
+      "summary": "Seven sorting algorithms, a proved lower bound, and three different answers to “which is fastest”"
     }
   },
   "about": {
