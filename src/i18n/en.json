@@ -1,0 +1,85 @@
+{
+  "site": {
+    "name": "Algorithm",
+    "tagline": "What actually happens when you run one",
+    "description": "An interactive collection of algorithms: how much work they really do, where the theory stops helping, and what cannot be computed at all."
+  },
+  "nav": {
+    "home": "Start",
+    "about": "About",
+    "sections": {
+      "definition": "What an algorithm is",
+      "cost": "What it costs",
+      "structures": "Keeping things to hand",
+      "graphs": "Graphs",
+      "strings": "Text",
+      "dynamic": "Remembering and choosing",
+      "hard": "Problems with no fast answer",
+      "random": "Chance and streams",
+      "limits": "The limits",
+      "frontier": "The frontier"
+    },
+    "skipToContent": "Skip to content",
+    "menu": "Menu",
+    "close": "Close"
+  },
+  "ui": {
+    "language": "עברית",
+    "languageLabel": "Language",
+    "theme": {
+      "label": "Colour scheme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "Match the system"
+    },
+    "previous": "Previous",
+    "next": "Next",
+    "runAgain": "Run it again",
+    "reset": "Reset",
+    "sourceNote": "Every number on this page is counted here and now, in the browser, by the algorithm itself. Nothing is pre-baked.",
+    "readingTime": "{{count}} min read"
+  },
+  "chart": {
+    "showTable": "Show the numbers",
+    "hideTable": "Hide the numbers",
+    "tableCaption": "The plotted values",
+    "seriesColumn": "Series",
+    "noData": "Nothing to plot",
+    "undrawable": "off scale"
+  },
+  "home": {
+    "title": "Algorithm",
+    "lead": "An algorithm is a procedure you can be held to. Everything else about it is measurable, and most of what is written about it is quoted instead.",
+    "body": [
+      "A complexity class is a statement about sizes nobody ran. It is usually right about the shape and routinely wrong about the answer to the only question anyone has: for the input I actually have, on the machine I actually own, which of these two programs should I use? The constants decide that, and the constants are left out of the notation on purpose.",
+      "So this collection counts. Every algorithm here is instrumented — it reports its own comparisons, swaps, probes and calls — and every claim on every page is read off a run that happens in your browser when you open it. Where the count disagreed with the theory, both are shown, and the disagreement is the lesson.",
+      "It also goes as far as the subject goes, which is further than the fast algorithms. There are problems with no fast answer that we think will never have one, problems where the best known answer has been improved twice this decade, and problems that no procedure can decide at all. Those are the last three sections, and they are the reason the word 'algorithm' is worth defining carefully in the first."
+    ],
+    "startHere": "Start here",
+    "whyName": "Why \"Algorithm\"",
+    "whyNameBody": "From al-Khwārizmī, the 9th-century Baghdad mathematician whose name reached Latin as Algorismi and came to mean, first, calculating with Hindu-Arabic numerals — a procedure anyone could follow without understanding why it worked — and later any such procedure. The word carries its own definition: a method that does not require you to be clever at each step, only to follow it. That is what makes it something a machine can do, and it is also what makes it something that can be counted."
+  },
+  "lessons": {
+    "whatis": {
+      "title": "What an algorithm is",
+      "summary": "The oldest one still in use, a procedure nobody can prove terminates, and one function with four algorithms"
+    }
+  },
+  "about": {
+    "title": "About",
+    "method": {
+      "title": "How this was built",
+      "body": "Each module was written with a throwaway probe test first, which measures every number the prose was going to quote. The prose was written afterwards, from the measurements. About half the probes contradicted what the page was going to say, and in each case the text was corrected and the measurement kept — sometimes as a 'finding' box, which is the most useful thing on any page here."
+    },
+    "counting": {
+      "title": "Counted, not timed",
+      "body": "The default currency here is operation counts rather than milliseconds, because a count is reproducible and a timing is a property of the machine, the browser and the moment. Where a page needs a time it measures one and says so — and the gap between the two is itself one of the findings: on Euclid's algorithm the count ratio between two versions is 500,000 and the time ratio is about 3,900."
+    },
+    "tests": "{{typescript}} tests in TypeScript, {{csharp}} in C#"
+  },
+  "errors": {
+    "notFound": "Page not found",
+    "notFoundBody": "The link is probably broken, or the page has not been written yet.",
+    "backHome": "Back to the start"
+  }
+}
