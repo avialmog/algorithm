@@ -103,8 +103,8 @@ export function pathTo(result: SearchResult, target: number): number[] {
  * difference between this and Dijkstra, and it is worth a factor of log V plus a large constant.
  */
 export function breadthFirst(graph: Graph, source: number, counter?: Counter): SearchResult {
-  const distance = new Array<number>(graph.order).fill(Infinity)
-  const from = new Array<number>(graph.order).fill(-1)
+  const distance = Array.from<number>({ length: graph.order }).fill(Infinity)
+  const from = Array.from<number>({ length: graph.order }).fill(-1)
   const order: number[] = []
   distance[source] = 0
   const queue = [source]
@@ -127,8 +127,8 @@ export function breadthFirst(graph: Graph, source: number, counter?: Counter): S
 
 /** Depth-first search, iterative, so the recursion depth is not the stack's problem. */
 export function depthFirst(graph: Graph, source: number, counter?: Counter): SearchResult {
-  const distance = new Array<number>(graph.order).fill(Infinity)
-  const from = new Array<number>(graph.order).fill(-1)
+  const distance = Array.from<number>({ length: graph.order }).fill(Infinity)
+  const from = Array.from<number>({ length: graph.order }).fill(-1)
   const order: number[] = []
   const stack = [source]
   distance[source] = 0
@@ -225,9 +225,9 @@ export function dijkstra(graph: Graph, source: number, counter?: Counter): Searc
 
 /** The same without the guard, so the wrong answer on a negative edge can be measured. */
 export function dijkstraUnchecked(graph: Graph, source: number, counter?: Counter): SearchResult {
-  const distance = new Array<number>(graph.order).fill(Infinity)
-  const from = new Array<number>(graph.order).fill(-1)
-  const settled = new Array<boolean>(graph.order).fill(false)
+  const distance = Array.from<number>({ length: graph.order }).fill(Infinity)
+  const from = Array.from<number>({ length: graph.order }).fill(-1)
+  const settled = Array.from<boolean>({ length: graph.order }).fill(false)
   const order: number[] = []
   const heap = new MinHeap(counter)
 
@@ -263,9 +263,9 @@ export function dijkstraUnchecked(graph: Graph, source: number, counter?: Counte
  * measurable rather than a matter of opinion.
  */
 export function dijkstraScanning(graph: Graph, source: number, counter?: Counter): SearchResult {
-  const distance = new Array<number>(graph.order).fill(Infinity)
-  const from = new Array<number>(graph.order).fill(-1)
-  const settled = new Array<boolean>(graph.order).fill(false)
+  const distance = Array.from<number>({ length: graph.order }).fill(Infinity)
+  const from = Array.from<number>({ length: graph.order }).fill(-1)
+  const settled = Array.from<boolean>({ length: graph.order }).fill(false)
   const order: number[] = []
   distance[source] = 0
 
@@ -308,8 +308,8 @@ export interface BellmanFordResult extends SearchResult {
  * measured number is usually a handful.
  */
 export function bellmanFord(graph: Graph, source: number, counter?: Counter): BellmanFordResult {
-  const distance = new Array<number>(graph.order).fill(Infinity)
-  const from = new Array<number>(graph.order).fill(-1)
+  const distance = Array.from<number>({ length: graph.order }).fill(Infinity)
+  const from = Array.from<number>({ length: graph.order }).fill(-1)
   distance[source] = 0
   let passes = 0
 
@@ -369,9 +369,9 @@ export function aStar(
   heuristic: (vertex: number) => number,
   counter?: Counter,
 ): SearchResult & { found: boolean } {
-  const distance = new Array<number>(graph.order).fill(Infinity)
-  const from = new Array<number>(graph.order).fill(-1)
-  const settled = new Array<boolean>(graph.order).fill(false)
+  const distance = Array.from<number>({ length: graph.order }).fill(Infinity)
+  const from = Array.from<number>({ length: graph.order }).fill(-1)
+  const settled = Array.from<boolean>({ length: graph.order }).fill(false)
   const order: number[] = []
   const heap = new MinHeap(counter)
 
@@ -417,7 +417,7 @@ export interface TopologicalResult {
  * that is wrong rather than an error that is clear.
  */
 export function topologicalOrder(graph: Graph, counter?: Counter): TopologicalResult {
-  const incoming = new Array<number>(graph.order).fill(0)
+  const incoming = Array.from<number>({ length: graph.order }).fill(0)
   for (const edges of graph.adjacency) {
     for (const edge of edges) incoming[edge.to] += 1
   }

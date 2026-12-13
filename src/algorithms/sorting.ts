@@ -118,7 +118,7 @@ export const bubbleSort: Sorter = (values, counter, keyOf) => {
 export const mergeSort: Sorter = (values, counter, keyOf) => {
   const items = [...values]
   if (items.length < 2) return items
-  const buffer = new Array<number>(items.length)
+  const buffer = Array.from<number>({ length: items.length })
 
   const merge = (low: number, middle: number, high: number): void => {
     for (let i = low; i <= high; i += 1) buffer[i] = items[i]!
@@ -257,7 +257,7 @@ export function countingSort(
   const width = range.high - range.low + 1
   if (width > 5_000_000) throw new SortError(`a range of ${width} would allocate more than it sorts`)
 
-  const tally = new Array<number>(width).fill(0)
+  const tally = Array.from<number>({ length: width }).fill(0)
   for (const value of values) {
     if (!Number.isInteger(value) || value < range.low || value > range.high) {
       throw new SortError(`${value} is outside the declared range`)
