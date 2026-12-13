@@ -71,6 +71,10 @@
     "graphs": {
       "title": "Graphs, and the five questions about them",
       "summary": "Dijkstra returns an answer that contradicts itself on one negative edge, and A* in a maze saves 11%"
+    },
+    "structures": {
+      "title": "Where things are kept",
+      "summary": "A hash table that becomes a linked list, an array that is quietly quadratic, and a tree that kills the function measuring it"
     }
   },
   "about": {
