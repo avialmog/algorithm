@@ -84,6 +84,10 @@
       "title": "When there is no fast algorithm",
       "summary": "A graph colouring solved by a SAT solver, a proved algorithm that loses to an unproved one, and a formula that gets harder as it gets easier to satisfy"
     },
+    "random": {
+      "title": "Randomness and streaming",
+      "summary": "A broken shuffle that passes every correctness test, a filter whose error is 2.8× the promise, and a million values counted in a kilobyte"
+    },
     "strings": {
       "title": "Searching text",
       "summary": "An algorithm that does not read most of the text, one that reports 1,704 occurrences where there are 182, and a count that flatters whoever pays in the other currency"
