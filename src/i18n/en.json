@@ -88,6 +88,10 @@
       "title": "Randomness and streaming",
       "summary": "A broken shuffle that passes every correctness test, a filter whose error is 2.8× the promise, and a million values counted in a kilobyte"
     },
+    "limits": {
+      "title": "What cannot be done",
+      "summary": "An uncomputable function, computed here, and a search that cannot know it is right"
+    },
     "strings": {
       "title": "Searching text",
       "summary": "An algorithm that does not read most of the text, one that reports 1,704 occurrences where there are 182, and a count that flatters whoever pays in the other currency"
