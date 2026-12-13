@@ -69,6 +69,7 @@ export const SECTIONS: readonly SectionId[] = [
 export const LESSONS: readonly Lesson[] = [
   lesson('whatis', 'definition', () => import('./WhatIsLesson')),
   lesson('cost', 'cost', () => import('./CostLesson')),
+  lesson('graphs', 'graphs', () => import('./GraphsLesson')),
 ]
 
 /** The lessons of one section, in reading order. */
