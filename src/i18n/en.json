@@ -76,6 +76,10 @@
       "title": "Where things are kept",
       "summary": "A hash table that becomes a linked list, an array that is quietly quadratic, and a tree that kills the function measuring it"
     },
+    "dynamic": {
+      "title": "Dynamic programming and greedy choice",
+      "summary": "A greedy rule that reports a solvable problem has no solution, a table 99% of which is unreachable, and a rule that fails only on a tie"
+    },
     "strings": {
       "title": "Searching text",
       "summary": "An algorithm that does not read most of the text, one that reports 1,704 occurrences where there are 182, and a count that flatters whoever pays in the other currency"

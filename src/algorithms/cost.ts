@@ -253,3 +253,21 @@ export function scaleShapeTo(
   const factor = anchor.operations / at
   return (n) => factor * shape(n)
 }
+
+/**
+ * mulberry32: a seeded generator, so every number quoted on a page is the number a reader sees.
+ *
+ * `Math.random` would make each of these lessons unquotable — the prose says "4,712 comparisons"
+ * and the table has to agree. This is 32-bit integer arithmetic throughout, which means it gives
+ * the same stream in every language and on every machine, and the C# port can assert bit equality
+ * against it rather than approximate agreement.
+ */
+export function mulberry32(seed = 0x9e3779b9): () => number {
+  let state = seed
+  return () => {
+    state = (state + 0x6d2b79f5) | 0
+    let t = Math.imul(state ^ (state >>> 15), 1 | state)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}

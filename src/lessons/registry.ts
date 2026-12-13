@@ -72,6 +72,7 @@ export const LESSONS: readonly Lesson[] = [
   lesson('structures', 'structures', () => import('./StructuresLesson')),
   lesson('graphs', 'graphs', () => import('./GraphsLesson')),
   lesson('strings', 'strings', () => import('./StringsLesson')),
+  lesson('dynamic', 'dynamic', () => import('./DynamicLesson')),
 ]
 
 /** The lessons of one section, in reading order. */

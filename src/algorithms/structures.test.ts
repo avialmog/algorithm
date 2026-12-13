@@ -190,6 +190,8 @@ describe('amortised analysis, which is the part of the theory that changes how y
 })
 
 describe('union–find, whose cost per operation is a function nobody can write down', () => {
+  // Fifty million pointer hops, and so a slow test on purpose: the claim *is* that this is what
+  // the unoptimised structure costs, and a smaller n would not show it. Hence the raised timeout.
   it('is quadratic with neither optimisation and linear with either', () => {
     // Chain n−1 unions and then ask about every element. With neither optimisation that is
     // 49,995,000 pointer hops at n = 10,000 — the structure is a linked list and every find walks
@@ -213,7 +215,7 @@ describe('union–find, whose cost per operation is a function nobody can write 
       operations: total({ compress: false, byRank: false }, n),
     }))
     expect(fitExponent(naive)).toBeCloseTo(2, 1)
-  })
+  }, 30_000)
 
   it('and costs exactly one operation per call in the realistic case', () => {
     // 100,000 random unions and 100,000 finds: 199,997 operations, which is 1.0000 per call, and
