@@ -71,6 +71,7 @@ export const LESSONS: readonly Lesson[] = [
   lesson('cost', 'cost', () => import('./CostLesson')),
   lesson('structures', 'structures', () => import('./StructuresLesson')),
   lesson('graphs', 'graphs', () => import('./GraphsLesson')),
+  lesson('strings', 'strings', () => import('./StringsLesson')),
 ]
 
 /** The lessons of one section, in reading order. */
