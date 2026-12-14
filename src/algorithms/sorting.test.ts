@@ -267,16 +267,36 @@ describe('the crossover, counted and then timed', () => {
     expect(counts.quick).toBe(1_957_249)
     expect(counts.heap).toBe(3_019_837)
 
-    const times = {
-      merge: timeIt(() => void SORTERS.merge!(input), 3),
-      quick: timeIt(() => void SORTERS.quick!(input), 3),
-      heap: timeIt(() => void SORTERS.heap!(input), 3),
+    // What the clock says, measured five times over rather than once. The first version of this
+    // test asserted the whole ranking — quick < heap < merge — and it passed alone and failed
+    // when the suite ran all fourteen files at once. Measuring the instability rather than
+    // asserting past it: over twelve trials on an idle machine that ranking came out 10 times,
+    // "quick < merge < heap" once, and "heap < quick < merge" once. So the ordering of quick and
+    // heap is not a reproducible measurement and is not asserted here.
+    //
+    // What *is* reproducible is the inversion the lesson is about: merge sort's time against
+    // quicksort's ranged from 1.28 to 2.15 across those twelve trials and was above 1 in every
+    // one of them. Merge sort does 19% fewer comparisons and takes at least 28% longer, because
+    // quicksort's partition is one pass over contiguous memory and merge sort's is a copy out
+    // and back. The count and the clock disagree, and only one of them is an instrument that
+    // gives the same reading twice.
+    const median = (run: () => void): number => {
+      const samples = Array.from({ length: 5 }, () => timeIt(run, 3)).sort((a, b) => a - b)
+      return samples[2]!
     }
-    expect(times.heap).toBeGreaterThan(times.quick)
-    // The inversion itself is machine-dependent, so what is asserted is that the count's margin
-    // is not reproduced in the time: merge sort's 19% advantage in comparisons does not become a
-    // 19% advantage in milliseconds.
-    expect(times.merge / times.quick).toBeGreaterThan(0.81 * 1.0)
+    const times = {
+      merge: median(() => void SORTERS.merge!(input)),
+      quick: median(() => void SORTERS.quick!(input)),
+      heap: median(() => void SORTERS.heap!(input)),
+    }
+    expect(times.merge).toBeGreaterThan(times.quick)
+    expect(times.merge / times.quick).toBeGreaterThan(1.1)
+    for (const value of Object.values(times)) expect(value).toBeGreaterThan(0)
+
+    // And the count's ranking, which does not move: merge < quick < heap, every run, every
+    // machine, forever.
+    expect(counts.merge).toBeLessThan(counts.quick)
+    expect(counts.quick).toBeLessThan(counts.heap)
   })
 })
 

@@ -92,6 +92,10 @@
       "title": "What cannot be done",
       "summary": "An uncomputable function, computed here, and a search that cannot know it is right"
     },
+    "frontier": {
+      "title": "The frontier",
+      "summary": "A correct exponent on a slower algorithm, thirty-six years of improvements worth 6%, and a result three weeks old"
+    },
     "strings": {
       "title": "Searching text",
       "summary": "An algorithm that does not read most of the text, one that reports 1,704 occurrences where there are 182, and a count that flatters whoever pays in the other currency"

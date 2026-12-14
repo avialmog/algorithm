@@ -76,6 +76,7 @@ export const LESSONS: readonly Lesson[] = [
   lesson('hard', 'hard', () => import('./HardLesson')),
   lesson('random', 'random', () => import('./RandomLesson')),
   lesson('limits', 'limits', () => import('./LimitsLesson')),
+  lesson('frontier', 'frontier', () => import('./FrontierLesson')),
 ]
 
 /** The lessons of one section, in reading order. */
