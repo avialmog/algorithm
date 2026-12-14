@@ -11,7 +11,9 @@ import { lazy, type LazyExoticComponent } from 'react'
  * The order is the order to read them in. It starts with what an algorithm is and what it costs,
  * because every later page measures a cost; then the problems, roughly from the ones with a
  * settled best answer towards the ones without; and it ends with the problems that have no
- * algorithm at all, which is the only honest place to end.
+ * algorithm at all, which is the only honest place to end — followed by one page about the site's
+ * own instruments rather than about algorithms, which is why it comes after the ending and not
+ * inside it.
  *
  * Each component is loaded on demand. Every lesson runs its own measurements in the browser, so
  * the bundle for all of them at once would be paid for by a reader who opens one.
@@ -28,6 +30,7 @@ export type SectionId =
   | 'random'
   | 'limits'
   | 'frontier'
+  | 'ports'
 
 /** What a lesson module looks like: a default-exported component and nothing else. */
 type LessonModule = { default: () => React.JSX.Element }
@@ -64,6 +67,7 @@ export const SECTIONS: readonly SectionId[] = [
   'random',
   'limits',
   'frontier',
+  'ports',
 ]
 
 export const LESSONS: readonly Lesson[] = [
@@ -77,6 +81,7 @@ export const LESSONS: readonly Lesson[] = [
   lesson('random', 'random', () => import('./RandomLesson')),
   lesson('limits', 'limits', () => import('./LimitsLesson')),
   lesson('frontier', 'frontier', () => import('./FrontierLesson')),
+  lesson('ports', 'ports', () => import('./PortsLesson')),
 ]
 
 /** The lessons of one section, in reading order. */

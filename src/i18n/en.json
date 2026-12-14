@@ -17,7 +17,8 @@
       "hard": "Problems with no fast answer",
       "random": "Chance and streams",
       "limits": "The limits",
-      "frontier": "The frontier"
+      "frontier": "The frontier",
+      "ports": "The same algorithm twice"
     },
     "skipToContent": "Skip to content",
     "menu": "Menu",
@@ -53,7 +54,7 @@
     "body": [
       "A complexity class is a statement about sizes nobody ran. It is usually right about the shape and routinely wrong about the answer to the only question anyone has: for the input I actually have, on the machine I actually own, which of these two programs should I use? The constants decide that, and the constants are left out of the notation on purpose.",
       "So this collection counts. Every algorithm here is instrumented — it reports its own comparisons, swaps, probes and calls — and every claim on every page is read off a run that happens in your browser when you open it. Where the count disagreed with the theory, both are shown, and the disagreement is the lesson.",
-      "It also goes as far as the subject goes, which is further than the fast algorithms. There are problems with no fast answer that we think will never have one, problems where the best known answer has been improved twice this decade, and problems that no procedure can decide at all. Those are the last three sections, and they are the reason the word 'algorithm' is worth defining carefully in the first."
+      "It also goes as far as the subject goes, which is further than the fast algorithms. There are problems with no fast answer that we think will never have one, problems where the best known answer has been improved twice this decade, and problems that no procedure can decide at all. Those are three of the last four sections, and they are the reason the word 'algorithm' is worth defining carefully in the first. The last one is not about an algorithm at all: all eleven modules were written a second time in C#, and that page is what the comparison found."
     ],
     "startHere": "Start here",
     "whyName": "Why \"Algorithm\"",
@@ -99,13 +100,17 @@
     "strings": {
       "title": "Searching text",
       "summary": "An algorithm that does not read most of the text, one that reports 1,704 occurrences where there are 182, and a count that flatters whoever pays in the other currency"
+    },
+    "ports": {
+      "title": "The same algorithm twice",
+      "summary": "Every count survived being written again in another language; a stable sort, a rounding rule and a 32-bit sum did not"
     }
   },
   "about": {
     "title": "About",
     "method": {
       "title": "How this was built",
-      "body": "Each module was written with a throwaway probe test first, which measures every number the prose was going to quote. The prose was written afterwards, from the measurements. Where a measurement contradicted what was about to be written, the measurement was kept and the contradiction became a 'finding' box in the lesson and a comment in the test. There are {{findings}} of them across the ten lessons, and they are the most useful thing here. Several record bugs in my own code: a hash function returning a negative index, a recursive function that killed the stack on the data it was measuring, a compressor that did not survive a round trip, and two tests that could not fail."
+      "body": "Each module was written with a throwaway probe test first, which measures every number the prose was going to quote. The prose was written afterwards, from the measurements. Where a measurement contradicted what was about to be written, the measurement was kept and the contradiction became a 'finding' box in the lesson and a comment in the test. There are {{findings}} of them across the eleven lessons, and they are the most useful thing here. Several record bugs in my own code: a hash function returning a negative index, a recursive function that killed the stack on the data it was measuring, a compressor that did not survive a round trip, and two tests that could not fail."
     },
     "counting": {
       "title": "Counted, not timed",
