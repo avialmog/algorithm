@@ -105,13 +105,13 @@
     "title": "About",
     "method": {
       "title": "How this was built",
-      "body": "Each module was written with a throwaway probe test first, which measures every number the prose was going to quote. The prose was written afterwards, from the measurements. About half the probes contradicted what the page was going to say, and in each case the text was corrected and the measurement kept — sometimes as a 'finding' box, which is the most useful thing on any page here."
+      "body": "Each module was written with a throwaway probe test first, which measures every number the prose was going to quote. The prose was written afterwards, from the measurements. Where a measurement contradicted what was about to be written, the measurement was kept and the contradiction became a 'finding' box in the lesson and a comment in the test. There are {{findings}} of them across the ten lessons, and they are the most useful thing here. Several record bugs in my own code: a hash function returning a negative index, a recursive function that killed the stack on the data it was measuring, a compressor that did not survive a round trip, and two tests that could not fail."
     },
     "counting": {
       "title": "Counted, not timed",
-      "body": "The default currency here is operation counts rather than milliseconds, because a count is reproducible and a timing is a property of the machine, the browser and the moment. Where a page needs a time it measures one and says so — and the gap between the two is itself one of the findings: on Euclid's algorithm the count ratio between two versions is 500,000 and the time ratio is about 3,900."
+      "body": "The currency here is operation counts rather than milliseconds, because a count is reproducible and a timing is a property of the machine, the browser and the moment. Where a page needs a time it measures one and says so — and the gap between the two is itself one of the findings: on Euclid's algorithm the count ratio between two versions is 500,000 and the time ratio is about 3,900. One timing test here had to stop asserting the ranking it measured, because the ranking did not survive the whole suite running at once."
     },
-    "tests": "{{typescript}} tests in TypeScript, {{csharp}} in C#"
+    "tests": "{{typescript}} tests in {{files}} files, and {{findings}} findings"
   },
   "errors": {
     "notFound": "Page not found",

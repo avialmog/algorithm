@@ -2,7 +2,10 @@
 //
 //   npm run publish
 //
-// Site: https://avialmog.github.io/almost/
+// Site: the gh-pages branch of whatever this repository's `origin` is. The script reads the
+// remote rather than naming a URL, so moving the repository does not leave a stale address in a
+// comment — and `vite.config.ts` sets `base` to "/algorithm/", which is the path Pages serves a
+// project site from and the one thing here that does have to match the repository name.
 //
 // Why a branch and not a GitHub Actions workflow: a workflow file cannot be pushed with a token
 // that lacks the `workflow` scope, and the token here has `repo` only. Building locally and
@@ -35,7 +38,7 @@ const dist = join(root, 'dist')
 // whose name starts with an underscore — which is most asset-hashing schemes.
 writeFileSync(join(dist, '.nojekyll'), '')
 
-const work = mkdtempSync(join(tmpdir(), 'epsilon-pages-'))
+const work = mkdtempSync(join(tmpdir(), 'algorithm-pages-'))
 try {
   cpSync(dist, work, { recursive: true })
   run('git', ['init', '-q', '-b', BRANCH], { cwd: work })

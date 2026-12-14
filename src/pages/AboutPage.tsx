@@ -11,7 +11,12 @@ import counts from './test-count.json'
  * and many tests, so a source scan and `vitest list` both undercount. The number has to come
  * from the run.
  */
-export const TEST_COUNTS: { typescript: number; csharp: number; files: number } = counts
+export const TEST_COUNTS: {
+  typescript: number
+  csharp: number
+  files: number
+  findings: number
+} = counts
 
 export function AboutPage() {
   const { t } = useTranslation()

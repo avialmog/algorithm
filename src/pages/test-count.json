@@ -1,5 +1,6 @@
 {
   "typescript": 245,
   "csharp": 0,
-  "files": 14
+  "files": 14,
+  "findings": 54
 }
