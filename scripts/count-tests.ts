@@ -28,7 +28,7 @@ import type { Reporter, TestModule } from 'vitest/node'
  *
  * The C# count is also taken from the source, for the same reason: xUnit has no loop-generated
  * tests in these projects, so a [Fact] is one test and a [Theory] is one per [InlineData] row,
- * and those two patterns are exactly countable. There is no C# port here yet.
+ * and those two patterns are exactly countable.
  */
 
 const OUTPUT = join(import.meta.dirname, '..', 'src', 'pages', 'test-count.json')
@@ -46,9 +46,10 @@ function everyFileUnder(directory: string, suffix: string): string[] {
 }
 
 function countCSharpTests(): number {
-  // The C# port follows the TypeScript side a section at a time, so for part of this project's
-  // life the directory does not exist yet. Reporting zero is right then; throwing would make the
-  // whole suite fail on a count, which is the least important thing in it.
+  // The C# port follows the TypeScript side a module at a time, so for part of this project's
+  // life the directory did not exist. Reporting zero was right then; throwing would make the whole
+  // suite fail on a count, which is the least important thing in it. The check stays because a
+  // clone that has never built the port is the same situation.
   if (!existsSync(CSHARP)) return 0
   let total = 0
   for (const path of everyFileUnder(CSHARP, 'Tests.cs')) {

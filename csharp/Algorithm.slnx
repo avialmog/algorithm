@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Algorithm.Core.Tests/Algorithm.Core.Tests.csproj" />
+  <Project Path="Algorithm.Core/Algorithm.Core.csproj" />
+</Solution>

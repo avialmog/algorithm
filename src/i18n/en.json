@@ -111,7 +111,7 @@
       "title": "Counted, not timed",
       "body": "The currency here is operation counts rather than milliseconds, because a count is reproducible and a timing is a property of the machine, the browser and the moment. Where a page needs a time it measures one and says so — and the gap between the two is itself one of the findings: on Euclid's algorithm the count ratio between two versions is 500,000 and the time ratio is about 3,900. One timing test here had to stop asserting the ranking it measured, because the ranking did not survive the whole suite running at once."
     },
-    "tests": "{{typescript}} tests in {{files}} files, and {{findings}} findings"
+    "tests": "{{typescript}} tests in {{files}} files, {{csharp}} more in C#, and {{findings}} findings"
   },
   "errors": {
     "notFound": "Page not found",
