@@ -18,6 +18,7 @@
       "random": "Chance and streams",
       "limits": "The limits",
       "frontier": "The frontier",
+      "kem": "An algorithm against a deadline",
       "ports": "The same algorithm twice"
     },
     "skipToContent": "Skip to content",
@@ -54,7 +55,7 @@
     "body": [
       "A complexity class is a statement about sizes nobody ran. It is usually right about the shape and routinely wrong about the answer to the only question anyone has: for the input I actually have, on the machine I actually own, which of these two programs should I use? The constants decide that, and the constants are left out of the notation on purpose.",
       "So this collection counts. Every algorithm here is instrumented — it reports its own comparisons, swaps, probes and calls — and every claim on every page is read off a run that happens in your browser when you open it. Where the count disagreed with the theory, both are shown, and the disagreement is the lesson.",
-      "It also goes as far as the subject goes, which is further than the fast algorithms. There are problems with no fast answer that we think will never have one, problems where the best known answer has been improved twice this decade, and problems that no procedure can decide at all. Those are three of the last four sections, and they are the reason the word 'algorithm' is worth defining carefully in the first. The last one is not about an algorithm at all: all eleven modules were written a second time in C#, and that page is what the comparison found."
+      "It also goes as far as the subject goes, which is further than the fast algorithms. There are problems with no fast answer that we think will never have one, problems where the best known answer has been improved twice this decade, and problems that no procedure can decide at all. Those are three of the last six sections, and they are the reason the word 'algorithm' is worth defining carefully in the first. The last two are not about a problem: one measures an algorithm against a deadline rather than a cost — ML-KEM, which has to survive a machine nobody has built — and the last is what the comparison found when all twelve modules were written a second time in C#."
     ],
     "startHere": "Start here",
     "whyName": "Why \"Algorithm\"",
@@ -101,6 +102,10 @@
       "title": "Searching text",
       "summary": "An algorithm that does not read most of the text, one that reports 1,704 occurrences where there are 182, and a count that flatters whoever pays in the other currency"
     },
+    "kem": {
+      "title": "ML-KEM: cryptography that has to survive a quantum computer",
+      "summary": "ML-KEM as FIPS 203 specifies it, written out: Keccak, the number-theoretic transform, rejection sampling and compression. Checked against 54 of NIST’s ACVP vectors — and with one rounding constant wrong, 53 of them still pass."
+    },
     "ports": {
       "title": "The same algorithm twice",
       "summary": "Every count survived being written again in another language; a stable sort, a rounding rule and a 32-bit sum did not"
@@ -110,11 +115,19 @@
     "title": "About",
     "method": {
       "title": "How this was built",
-      "body": "Each module was written with a throwaway probe test first, which measures every number the prose was going to quote. The prose was written afterwards, from the measurements. Where a measurement contradicted what was about to be written, the measurement was kept and the contradiction became a 'finding' box in the lesson and a comment in the test. There are {{findings}} of them across the eleven lessons, and they are the most useful thing here. Several record bugs in my own code: a hash function returning a negative index, a recursive function that killed the stack on the data it was measuring, a compressor that did not survive a round trip, and two tests that could not fail."
+      "body": "Each module was written with a throwaway probe test first, which measures every number the prose was going to quote. The prose was written afterwards, from the measurements. Where a measurement contradicted what was about to be written, the measurement was kept and the contradiction became a 'finding' box in the lesson and a comment in the test. There are {{findings}} of them across the twelve lessons, and they are the most useful thing here. Several record bugs in my own code: a hash function returning a negative index, a recursive function that killed the stack on the data it was measuring, a compressor that did not survive a round trip, and two tests that could not fail."
     },
     "counting": {
       "title": "Counted, not timed",
       "body": "The currency here is operation counts rather than milliseconds, because a count is reproducible and a timing is a property of the machine, the browser and the moment. Where a page needs a time it measures one and says so — and the gap between the two is itself one of the findings: on Euclid's algorithm the count ratio between two versions is 500,000 and the time ratio is about 3,900. One timing test here had to stop asserting the ranking it measured, because the ranking did not survive the whole suite running at once."
+    },
+    "source": {
+      "title": "Download the code",
+      "body": "Both halves of the project are packed here: the algorithm modules and their tests, in each language, plus the one NIST vector file both of them read. What is left out is the scaffolding — the React pages, the build configuration, the compiler output. Somebody who downloads this gets the part of the repository the lessons are about, with the commit it was built from recorded in the README.",
+      "typescript": "The TypeScript half",
+      "csharp": "The C# half",
+      "detail": "{{files}} files, {{kilobytes}} KB",
+      "caution": "One note: the ML-KEM implementation in there is a measuring instrument. It is not constant-time and resists no side channel. Do not use it to protect anything."
     },
     "tests": "{{typescript}} tests in {{files}} files, {{csharp}} more in C#, and {{findings}} findings"
   },

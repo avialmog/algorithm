@@ -11,9 +11,11 @@ import { lazy, type LazyExoticComponent } from 'react'
  * The order is the order to read them in. It starts with what an algorithm is and what it costs,
  * because every later page measures a cost; then the problems, roughly from the ones with a
  * settled best answer towards the ones without; and it ends with the problems that have no
- * algorithm at all, which is the only honest place to end — followed by one page about the site's
- * own instruments rather than about algorithms, which is why it comes after the ending and not
- * inside it.
+ * algorithm at all. Then two pages that are not about a problem: one algorithm measured against a
+ * deadline rather than a cost, because post-quantum cryptography is the one subject here where the
+ * question is what a machine nobody has built would do; and last, a page about the site's own
+ * instruments rather than about algorithms, which is why it comes after the ending and not inside
+ * it.
  *
  * Each component is loaded on demand. Every lesson runs its own measurements in the browser, so
  * the bundle for all of them at once would be paid for by a reader who opens one.
@@ -30,6 +32,7 @@ export type SectionId =
   | 'random'
   | 'limits'
   | 'frontier'
+  | 'kem'
   | 'ports'
 
 /** What a lesson module looks like: a default-exported component and nothing else. */
@@ -67,6 +70,7 @@ export const SECTIONS: readonly SectionId[] = [
   'random',
   'limits',
   'frontier',
+  'kem',
   'ports',
 ]
 
@@ -81,6 +85,7 @@ export const LESSONS: readonly Lesson[] = [
   lesson('random', 'random', () => import('./RandomLesson')),
   lesson('limits', 'limits', () => import('./LimitsLesson')),
   lesson('frontier', 'frontier', () => import('./FrontierLesson')),
+  lesson('kem', 'kem', () => import('./KemLesson')),
   lesson('ports', 'ports', () => import('./PortsLesson')),
 ]
 

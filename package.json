@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "npm run bundle && tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
-    "publish": "node scripts/publish-pages.mjs"
+    "publish": "node scripts/publish-pages.mjs",
+    "bundle": "node scripts/bundle-sources.mjs"
   },
   "dependencies": {
     "i18next": "^27.1.1",

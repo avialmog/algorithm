@@ -248,7 +248,10 @@ describe('the crossover, counted and then timed', () => {
     // wrong about the small end by more than an order of magnitude.
     expect(faster(8)).toBe('insertion')
     expect(faster(1024)).toBe('merge')
-  })
+    // A wall-clock test needs a wall-clock timeout. Vitest's default five seconds is enough
+    // when this file runs alone and is not enough when the suite runs in parallel with the kem
+    // module, which saturates the machine — the measurement was never the problem, the budget was.
+  }, 120_000)
 
   it('and ranks the three good sorts differently from the count, again', () => {
     // At n = 100,000 the comparison counts rank them merge (1.60M) < quick (1.96M) < heap
@@ -297,7 +300,10 @@ describe('the crossover, counted and then timed', () => {
     // machine, forever.
     expect(counts.merge).toBeLessThan(counts.quick)
     expect(counts.quick).toBeLessThan(counts.heap)
-  })
+    // A wall-clock test needs a wall-clock timeout. Vitest's default five seconds is enough
+    // when this file runs alone and is not enough when the suite runs in parallel with the kem
+    // module, which saturates the machine — the measurement was never the problem, the budget was.
+  }, 120_000)
 })
 
 describe('stability, which costs nothing to want and is not free to have', () => {
